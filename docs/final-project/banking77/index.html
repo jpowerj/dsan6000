@@ -529,7 +529,7 @@ window.Quarto = {
     </ul>
     </div>
 <div class="quarto-sidebar-footer"><div class="sidebar-footer-item">
-<p><em>Updated 2026-11-19, 06:13:05 PM</em></p>
+<p><em>Updated 2026-11-29, 02:08:28 AM</em></p>
 </div></div></nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -538,7 +538,8 @@ window.Quarto = {
     <h2 id="toc-title">On this page</h2>
    
   <ul>
-  <li><a href="#midterm-vignette" id="toc-midterm-vignette" class="nav-link active" data-scroll-target="#midterm-vignette">Midterm Vignette</a>
+  <li><a href="#data-access" id="toc-data-access" class="nav-link active" data-scroll-target="#data-access">Data Access</a></li>
+  <li><a href="#midterm-vignette" id="toc-midterm-vignette" class="nav-link" data-scroll-target="#midterm-vignette">Midterm Vignette</a>
   <ul class="collapse">
   <li><a href="#question-1-starter-oltp-structure" id="toc-question-1-starter-oltp-structure" class="nav-link" data-scroll-target="#question-1-starter-oltp-structure">Question 1 Starter: OLTP Structure</a></li>
   </ul></li>
@@ -582,30 +583,39 @@ window.Quarto = {
 
 
 <p><a href="../../final-project/index.html">← Back to Datasets</a></p>
+<section id="data-access" class="level2">
+<h2 class="anchored" data-anchor-id="data-access">Data Access</h2>
+<p>The <strong>expanded</strong> version of the Banking77 dataset – which has been increased from $N = 13,069 to <span class="math inline">\(N = 1,175,670\)</span> messages via synthetic text generation – is now available for DSAN 6000 students at the following S3 URI:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>s3://dsan6000-final/banking77/banking77_expanded.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>However, for “pointing” a <strong>Spark cluster</strong> at this dataset, you will need to use the <code>s3a://</code> prefix instead:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode default code-with-copy"><code class="sourceCode default"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>s3a://dsan6000-final/banking77/banking77_expanded.csv</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>This <code>.csv</code> file represents the <strong>OLTP log</strong> of <strong>intent-labeled messages</strong> (which are appended to the file immediately upon reaching the OLTP server). It is your job, therefore, to <strong>transform</strong> this “raw” dataset into an OLAP form suitable for deriving your project’s insights.</p>
+<p>The file is approximately 300MB, and has the same columns as the original Banking77 dataset, with one additional column called <code>source</code> indicating whether the message was from the original dataset or the synthetically-generated extension.</p>
+</section>
 <section id="midterm-vignette" class="level2">
 <h2 class="anchored" data-anchor-id="midterm-vignette">Midterm Vignette</h2>
 <p>This dataset is available through HuggingFace’s Datasets portal <a href="https://huggingface.co/datasets/PolyAI/banking77">here</a>, and it has the name “Banking77” because it represents data recorded during testing of a bank website’s chatbot helper, where testers were asked to work through <strong>77 different intents</strong>. The intents are encoded <strong>numerically</strong> within this dataset, and correspond to the following descriptions:</p>
 <div id="cell-list-intents" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="co"># from great_tables import GT</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itables</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>intent_df <span class="op">=</span> pd.read_csv(<span class="st">'intents.csv'</span>)</span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>itables.show(</span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  intent_df,</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  layout<span class="op">=</span>{</span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"topStart"</span>: <span class="va">None</span>,</span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "topEnd": None,</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  },</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  style<span class="op">=</span><span class="st">"width: 100%"</span>,</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>  autoWidth<span class="op">=</span><span class="va">True</span>,</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># from great_tables import GT</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> itables</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>intent_df <span class="op">=</span> pd.read_csv(<span class="st">'intents.csv'</span>)</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>itables.show(</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>  intent_df,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  layout<span class="op">=</span>{</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    <span class="st">"topStart"</span>: <span class="va">None</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="co"># "topEnd": None,</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>  },</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>  style<span class="op">=</span><span class="st">"width: 100%"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a>  autoWidth<span class="op">=</span><span class="va">True</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div id="list-intents" class="cell-output cell-output-display">
 <!--| quarto-html-table-processing: none -->
-<table id="itables_8193da4c_9f8e_4f5b_acef_ce2446e2ab1d">
+<table id="itables_0a8ddd2c_de82_46d0_a088_119909a4eedc">
   <tbody>
     <tr>
       <td style="vertical-align:middle; text-align:left"><a href="https://mwouts.github.io/itables/"><svg class="main-svg" xmlns="http://www.w3.org/2000/svg" xlink="http://www.w3.org/1999/xlink" width="64" viewbox="0 0 500 400" style="font-family: 'Droid Sans', sans-serif;">
@@ -675,7 +685,7 @@ window.Quarto = {
 <script type="module">
     import { ITable, jQuery as $ } from 'https://www.unpkg.com/dt_for_itables@2.5.5/dt_bundle.js';
 
-    document.querySelectorAll("#itables_8193da4c_9f8e_4f5b_acef_ce2446e2ab1d:not(.dataTable)").forEach(table => {
+    document.querySelectorAll("#itables_0a8ddd2c_de82_46d0_a088_119909a4eedc:not(.dataTable)").forEach(table => {
         if (!(table instanceof HTMLTableElement))
             return;
 
@@ -698,11 +708,11 @@ window.Quarto = {
 <section id="question-1-starter-oltp-structure" class="level3">
 <h3 class="anchored" data-anchor-id="question-1-starter-oltp-structure">Question 1 Starter: OLTP Structure</h3>
 <p>The <strong>entries</strong> streaming in the bank’s OLTP system, in this case, represent <strong>individual messages</strong> sent to the chatbot, like:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="er">'label'</span><span class="fu">:</span> <span class="dv">11</span><span class="fu">,</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>  <span class="er">'text'</span><span class="fu">:</span> <span class="er">'I</span> <span class="er">am</span> <span class="er">still</span> <span class="er">waiting</span> <span class="er">on</span> <span class="er">my</span> <span class="er">card?'</span><span class="fu">,</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>  <span class="er">'received'</span><span class="fu">:</span> <span class="er">'</span><span class="dv">2026-10-22</span><span class="er">_</span><span class="dv">12</span><span class="er">:00:00'</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode json code-with-copy"><code class="sourceCode json"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="er">'label'</span><span class="fu">:</span> <span class="dv">11</span><span class="fu">,</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="er">'text'</span><span class="fu">:</span> <span class="er">'I</span> <span class="er">am</span> <span class="er">still</span> <span class="er">waiting</span> <span class="er">on</span> <span class="er">my</span> <span class="er">card?'</span><span class="fu">,</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  <span class="er">'received'</span><span class="fu">:</span> <span class="er">'</span><span class="dv">2026-10-22</span><span class="er">_</span><span class="dv">12</span><span class="er">:00:00'</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">}</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>However, note that here (since this is <em>training data</em>) we have the actual “correct” value of <code>label</code>: when <strong>future</strong> messages (after this test run) stream into your firm’s OLTP database, this value will simply be <code>NA</code>, since the intent is not yet known!</p>
 <p>For the purposes of the midterm, however, you can assume that the bank has implemented some simple <strong>manual intervention</strong> procedure so that <strong>some proportion</strong> of the messages that are coming in <strong>do</strong> have intent labels (provided by, e.g., the same firm that first carried out these chatbot tests).</p>
 <p>Note the complexities that may be involved in turning this OLTP-format stream of events into an analytics-friendly OLAP infrastructure meeting the bank’s fraud-detection needs. For example:</p>

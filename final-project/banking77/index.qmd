@@ -15,6 +15,24 @@ format:
 
 [&larr; Back to Datasets](../index.qmd)
 
+## Data Access
+
+The **expanded** version of the Banking77 dataset – which has been increased from $N = 13,069 to $N = 1,175,670$ messages via synthetic text generation – is now available for DSAN 6000 students at the following S3 URI:
+
+``` {.default}
+s3://dsan6000-final/banking77/banking77_expanded.csv
+```
+
+However, for "pointing" a **Spark cluster** at this dataset, you will need to use the `s3a://` prefix instead:
+
+``` {.default}
+s3a://dsan6000-final/banking77/banking77_expanded.csv
+```
+
+This `.csv` file represents the **OLTP log** of **intent-labeled messages** (which are appended to the file immediately upon reaching the OLTP server). It is your job, therefore, to **transform** this "raw" dataset into an OLAP form suitable for deriving your project's insights.
+
+The file is approximately 300MB, and has the same columns as the original Banking77 dataset, with one additional column called `source` indicating whether the message was from the original dataset or the synthetically-generated extension.
+
 ## Midterm Vignette
 
 This dataset is available through HuggingFace's Datasets portal [here](https://huggingface.co/datasets/PolyAI/banking77), and it has the name "Banking77" because it represents data recorded during testing of a bank website's chatbot helper, where testers were asked to work through **77 different intents**. The intents are encoded **numerically** within this dataset, and correspond to the following descriptions:
