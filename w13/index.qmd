@@ -36,3 +36,6 @@ format:
     df-print: kable
 ---
 
+Final project presentations will be held at the **same time** and in the **same room** as your regularly-scheduled DSAN 6000 section! The **presentation schedule can be found** [**here**](https://docs.google.com/spreadsheets/d/11THQ10mbTWR3Im4MgWVq_uTtsl3mf2NiakZbChny5vI/edit?usp=sharing).
+
+Unlike the technical discussion in Week 12, we ask that you **stay for the entire duration of the presentations!** Even after you have presented, please stay and support the students who present after you.
