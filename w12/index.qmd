@@ -18,4 +18,4 @@ format:
     df-print: kable
 ---
 
-This week in class, you will give a brief overview of the technical aspects of your project to Jeff, in the order given by [this (randomized) spreadsheet](https://docs.google.com/spreadsheets/d/1YS1N__v0qysYCIVPJZlzsU2J2h0jtz827Jpm44IY2Vg/edit?usp=sharing).
+This week in class, you will give a brief overview of the technical aspects of your project, in the order given by [this (randomized) spreadsheet](https://docs.google.com/spreadsheets/d/1YS1N__v0qysYCIVPJZlzsU2J2h0jtz827Jpm44IY2Vg/edit?usp=sharing).
