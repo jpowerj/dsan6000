@@ -51,12 +51,12 @@ weeks:
   footer: "DSAN 6000 Week 11: ETL Pipelines, Vector DBs"
   date-md: "Nov 16"
 - weeknum: 12
-  title: "Final Project Preparation"
-  footer: "DSAN 6000 Week 12"
+  title: "Informal Technical Discussions"
+  footer: "DSAN 6000 Week 12: Informal Technical Discussions"
   date-md: "Nov 30"
 - weeknum: 13
   title: "Final Presentations"
-  footer: "DSAN 6000 Week 13"
+  footer: "DSAN 6000 Week 13: Final Presentations"
   date-md: "Dec 7"
 project:
   proposal-url: https://georgetown.instructure.com/courses/234516/assignments/1450962
