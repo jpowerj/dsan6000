@@ -66,6 +66,16 @@ One implication of this approach is that, although some of the data is *historic
 
 :::
 
+## Quarto Manuscript Template
+
+Since the submission format for the final report will be a **Quarto Manuscript** (see the [Final Report](#final-report-due-sunday-december-13-2026) section for more details), the following page serves as a **template** that you can use for your own reports. The **"Use this template"** link (below the Abstract) opens a GitHub page allowing you to clone the repo contents into your own account.
+
+<center>
+
+[DSAN 6000 Quarto Manuscript Template](https://jjacobs.me/dsan6000-template)
+
+</center>
+
 ## Overview
 
 Starting **after the Midterm**, and up through the **presentations** on December 7th and December 10th and **reports** due on December 13th, you will apply the skills you've learned in the course towards a **Final Project**.
